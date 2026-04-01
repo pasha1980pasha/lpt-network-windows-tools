@@ -1,0 +1,10 @@
+
+cmd count 12
+
+10
+
+cycle:
+
+rol
+
+goto cycle

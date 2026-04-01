@@ -1,0 +1,27 @@
+cmd hide
+
+speed 10
+
+on
+off
+on
+off
+on
+off
+
+try 10
+{
+ not
+}
+
+speed 7
+try 15
+ not
+
+speed 5
+not 20
+
+speed 3
+not 25
+
+cmd show

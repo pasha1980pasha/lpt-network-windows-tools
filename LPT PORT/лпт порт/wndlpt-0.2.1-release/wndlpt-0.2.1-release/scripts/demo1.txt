@@ -1,0 +1,183 @@
+// ====================================
+// SCRIPT:
+// «Demo1: Syntax»
+
+// ------------------------------------
+sleeps 500
+
+off
+on
+off
+on
+
+// ------------------------------------
+sleep 2000
+
+try 2
+{
+	off
+	on
+}
+
+// ------------------------------------
+sleep 2000
+
+110011001100
+
+not 4	// Inv for 4 times
+
+// ------------------------------------
+sleep 2000
+
+// Use rol, ssl, nsl (ror, ssr, nsr)
+10	// Equivalent of 100000000000
+rol 12
+
+10
+ssl 12
+
+01	// Equivalent of 011111111111
+nsl 12
+
+// ------------------------------------
+sleep 2000
+
+// Using ! - inverting of the pin
+// Using x - stay old state of the pin
+1010	// Equivalent of 101000000000
+xx!!0	// Equivalent of xx!!00000000
+!!xx0	// Equivalent of !!xx00000000
+
+// ------------------------------------
+sleep 2000
+
+// Common show 0 1 ! x
+110011001100
+xx1xxxxxxxxx
+xxx1xxxxxxxx
+xxxx0xxxxxxx
+xxxxx0xxxxxx
+x!xxxxx
+xx!xxxx
+
+// ------------------------------------
+sleep 2000
+
+// Use + - ~ &
+// + is or
+// - is clr
+// ~ is inv
+// & is and
+
+000000000000
++(1)	// Set pin 1
++(3)	// or (3)
++(5)
+-(1)	// Clear pin 1
+-(3)
+-(5)	// clr (5)
+~(1) 5	// Invert pin 1 for 5 times
+
++001001001001	// or 001001001001
++100100100100
+-100100100100	// clr 100100100100
+-001001001001
+~100010001000 5	// Invert pins for 5 times
+
+ 110011001100
+&001111000000
+&000001000000
+
+or	101010101010
+clr	110011001100
+inv 111100000000
+
+// ------------------------------------
+sleep 2000
+
+// Show and Hide window
+try 5
+{
+	off
+	sleep 100
+	on
+	sleep 100
+}
+
+cmd hide	// Hide window wndlpt
+
+sleeps 100
+10
+ror 36
+
+cmd show	// Show window wndlpt
+
+// ------------------------------------
+sleep 2000
+' count of pins
+
+off
+cmd count 3
+10
+rol 9
+10
+cmd count 5
+rol 15
+10
+cmd count 7
+rol 14
+
+cmd count 12	// Set count to 12
+off
+sleeps 500
+
+// ------------------------------------
+
+sleep 2000
+
+// Use repz
+10
+try 12	// do 12 times
+{
+	repz 2	// do 2 times without pause
+	{
+		rol
+	}
+}
+
+// ------------------------------------
+sleep 2000
+
+// Use gosub/call
+call Function1
+call Function2
+gosub Function1
+gosub Function2
+call Function1 2
+
+// Use label
+goto Label1
+
+// Define Function1
+sub Function1
+	1000
+	0100
+	0010
+	0001
+ret
+
+// Define Function2
+sub Function2
+	0001
+	0010
+	0100
+	1000
+ret
+
+label1:
+
+off
+on
+off
+
+stop

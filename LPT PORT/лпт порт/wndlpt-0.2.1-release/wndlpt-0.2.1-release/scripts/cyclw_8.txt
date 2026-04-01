@@ -1,0 +1,12 @@
+cmd count 8
+
+sleeps 150
+
+10001000
+
+cycle:
+
+ror 3
+rol 3
+
+goto cycle

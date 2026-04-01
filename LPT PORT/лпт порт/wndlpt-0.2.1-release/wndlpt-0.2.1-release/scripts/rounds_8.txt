@@ -1,0 +1,17 @@
+cmd count 8
+
+10
+
+cycle:
+
+	ssl 7
+
+	-(8)
+	nsr 6
+
+	ssr 7
+	-(2)
+
+	nsl 6
+
+goto cycle

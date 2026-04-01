@@ -1,0 +1,147 @@
+// ====================================
+// SCRIPT:
+// «Unipolar Stepdrive Demo»
+//
+// Managerial systems:
+// System 1: 1, 2, 3, 4
+// System 2: 1, 1-2, 2, 2-3, 3, 3-4, 4, 4-1
+// System 3: 1-2, 2-3, 3-4, 4-1
+
+// Set speed (pause = 20 * 10 ms)
+speed 20
+
+// Say, what only 4 output
+//  pins must be used
+cmd count 4
+
+// ####################################
+// ====================================
+// System 1: 1, 2, 3, 4
+
+// ------------------------------------
+// Just make 2 cycles (2 * 4 = 8 steps)
+
+do 2
+{
+  1000
+  0100
+  0010
+  0001
+}
+// It's inelegant way
+
+// ------------------------------------
+// More useful next (alternative) way:
+
+1000	// Set initial state
+
+try 4	// Start cycle
+{
+  rol	// Use rol - "Cyclic Shift Left"
+}
+// Performed 4 steps to Left
+
+// ------------------------------------
+// Most short form of last way:
+
+// To do ror/rol for 8 times
+ror 8	// Use ror - "Cyclic Shift Right"
+rol 8	// Use rol - "Cyclic Shift Left"
+// Performed 8 steps to Right,
+//  and then to Left
+
+off 3	// Off thru 3 cycles
+
+// ####################################
+// ====================================
+// System 2: 1, 1-2, 2, 2-3, 3, 3-4, 4, 4-1
+
+// ------------------------------------
+// Just do 2 cycles (2 * 8 = 16 steps)
+try 2
+{
+  1000
+  1100
+  0100
+  0110
+  0010
+  0011
+  0001
+  1001
+}
+// It's inelegant way
+
+// ------------------------------------
+// More useful next (alternative) way:
+speed 30
+1000	// Set initial state
+try 8	// Start cycle
+{
+  ssr	// Use ssl - "Shift Right with keeping of 1"
+  nsr	// Use ssl - "Shift Right with keeping of 0"
+}
+// Performed (8 * 2) steps to Right
+
+// ------------------------------------
+// Another sample:
+10		// Set initial state
+
+// Call function «two_steps» for 10 times
+call two_steps 100
+
+// Jump to CONTINUE label
+goto CONTINUE
+
+// Declare function «two_steps»
+sub two_steps
+	ssl
+	nsl
+ret
+
+CONTINUE:
+
+off 3
+
+// Set pauses between steps = 500 ms
+sleeps 500
+
+// ####################################
+// ====================================
+// System 3: 1-2, 2-3, 3-4, 4-1
+
+// ------------------------------------
+// Just make 2 cycles ( 2 * 4 = 8 steps)
+do 2
+{
+  1100
+  0110
+  0011
+  1001
+}
+// It's inelegant way
+
+// ------------------------------------
+// More useful next (alternative) way:
+
+sleeps 200
+
+110	// Set initial state
+
+// To do rol for (4 * 4) = 16 times
+try 4		// Do next command for 4  times
+	rol 4	// Use rol - "Cyclic Shift Left"
+// Performed 16 steps to Left
+
+// ------------------------------------
+// Another sample:
+// Most short form of last ways:
+110		// Set initial state
+
+speed 15	// Set speed (pause = 15 * 10 ms)
+
+// To do ror/rol for 16 times
+ror 16	// Use ror - "Cyclic Shift Right"
+rol 16	// Use rol - "Cyclic Shift Left"
+
+stop
+// EOF

@@ -1,0 +1,11 @@
+
+cmd count 12
+
+1110
+
+cycle:
+
+ssl 3
+nsl 3
+
+goto cycle

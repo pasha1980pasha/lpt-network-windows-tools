@@ -1,0 +1,5 @@
+@echo off
+echo Текущая папка: %cd%
+echo Полный путь к LPTF.py: %~dp0LPTF.py
+dir "%~dp0LPTF.py"
+pause

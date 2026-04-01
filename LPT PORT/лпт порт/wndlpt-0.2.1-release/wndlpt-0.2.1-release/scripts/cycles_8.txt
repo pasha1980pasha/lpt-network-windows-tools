@@ -1,0 +1,10 @@
+
+cmd count 8
+
+10
+
+cycle:
+
+ror
+
+goto cycle
